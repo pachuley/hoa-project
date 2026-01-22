@@ -1,0 +1,213 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  SUPERADMIN
+  ADMINISTRATOR
+  HOA_PRESIDENT
+}
+
+enum RequestStatus {
+  PENDING
+  ACCEPTED
+  DENIED
+}
+
+enum BulletinStatus {
+  ACTIVE
+  EXPIRED
+}
+
+model User {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  email     String   @unique
+  password  String
+  role      UserRole
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  createdNeighborhoods Neighborhood[] @relation("NeighborhoodCreator")
+
+  @@map("users")
+}
+
+model Neighborhood {
+  id          String   @id @default(uuid())
+  name        String
+  address     String?
+  latitude    Float?
+  longitude   Float?
+  adminName   String?
+  adminEmail  String?
+  adminPhone  String?
+  createdById String
+  createdBy   User     @relation("NeighborhoodCreator", fields: [createdById], references: [id])
+  deletedAt   DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  neighbors    Neighbor[]
+  rules        Rule[]
+  bulletins    Bulletin[]
+  requests     Request[]
+  bills        BillNeighborhood[]
+  contractors  ContractorNeighborhood[]
+
+  @@map("neighborhoods")
+}
+
+model Neighbor {
+  id          String   @id @default(uuid())
+  firstName   String
+  lastName    String
+  email       String   @unique
+  phone       String?
+  address     String
+  familySize  Int      @default(1)
+  numPets     Int      @default(0)
+  password    String?
+  neighborhoodId String
+  neighborhood Neighborhood @relation(fields: [neighborhoodId], references: [id])
+  deletedAt   DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  requests    Request[]
+  billPayments BillPayment[]
+
+  @@map("neighbors")
+}
+
+model Rule {
+  id            String   @id @default(uuid())
+  name          String
+  description   String
+  hasFine       Boolean  @default(false)
+  fineAmount    Float?
+  neighborhoodId String
+  neighborhood  Neighborhood @relation(fields: [neighborhoodId], references: [id])
+  deletedAt     DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("rules")
+}
+
+model Bulletin {
+  id            String         @id @default(uuid())
+  title         String
+  description   String?
+  images        String[]       @default([])
+  phoneNumber   String?
+  date          DateTime?
+  time          String?
+  status        BulletinStatus @default(ACTIVE)
+  neighborhoodId String
+  neighborhood  Neighborhood   @relation(fields: [neighborhoodId], references: [id])
+  deletedAt     DateTime?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@map("bulletins")
+}
+
+model Request {
+  id            String        @id @default(uuid())
+  title         String
+  description   String
+  images        String[]      @default([])
+  phoneNumber   String?
+  date          DateTime?
+  time          String?
+  address       String?
+  status        RequestStatus @default(PENDING)
+  response      String?
+  neighborhoodId String
+  neighborhood  Neighborhood  @relation(fields: [neighborhoodId], references: [id])
+  neighborId    String
+  neighbor      Neighbor      @relation(fields: [neighborId], references: [id])
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@map("requests")
+}
+
+model Bill {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  amount      Float
+  dueDate     DateTime
+  invoiceUrl  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  neighborhoods BillNeighborhood[]
+  payments      BillPayment[]
+
+  @@map("bills")
+}
+
+model BillNeighborhood {
+  id            String       @id @default(uuid())
+  billId        String
+  bill          Bill         @relation(fields: [billId], references: [id], onDelete: Cascade)
+  neighborhoodId String
+  neighborhood  Neighborhood @relation(fields: [neighborhoodId], references: [id], onDelete: Cascade)
+
+  @@unique([billId, neighborhoodId])
+  @@map("bill_neighborhoods")
+}
+
+model BillPayment {
+  id            String   @id @default(uuid())
+  billId        String
+  bill          Bill     @relation(fields: [billId], references: [id], onDelete: Cascade)
+  neighborId    String
+  neighbor      Neighbor @relation(fields: [neighborId], references: [id], onDelete: Cascade)
+  isPaid        Boolean  @default(false)
+  evidenceUrl   String?
+  paidAt        DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([billId, neighborId])
+  @@map("bill_payments")
+}
+
+model Contractor {
+  id            String   @id @default(uuid())
+  name          String
+  imageUrl      String?
+  certifications String[] @default([])
+  phone         String?
+  email         String?
+  description   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  neighborhoods ContractorNeighborhood[]
+
+  @@map("contractors")
+}
+
+model ContractorNeighborhood {
+  id            String       @id @default(uuid())
+  contractorId  String
+  contractor    Contractor   @relation(fields: [contractorId], references: [id], onDelete: Cascade)
+  neighborhoodId String
+  neighborhood  Neighborhood @relation(fields: [neighborhoodId], references: [id], onDelete: Cascade)
+
+  @@unique([contractorId, neighborhoodId])
+  @@map("contractor_neighborhoods")
+}
