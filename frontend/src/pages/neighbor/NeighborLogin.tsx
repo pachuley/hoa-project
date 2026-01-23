@@ -26,13 +26,14 @@ export default function NeighborLogin() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="max-w-md w-full space-y-8 p-8 bg-white rounded-lg shadow-md">
-        <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
+    <div className="min-h-screen flex items-center justify-center bg-op-cream">
+      <div className="max-w-md w-full space-y-8 p-8 bg-white rounded-lg shadow-lg">
+        <div className="flex flex-col items-center">
+          <img src="/logo.png" alt="Owners Place" className="h-16 w-16 mb-4" />
+          <h2 className="text-3xl font-extrabold text-op-blue">
             Neighbor Login
           </h2>
-          <p className="mt-2 text-center text-sm text-gray-600">
+          <p className="mt-2 text-center text-sm text-op-grey">
             Sign in with your email and password
           </p>
         </div>
@@ -79,7 +80,7 @@ export default function NeighborLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50"
+              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-op-blue hover:bg-op-blue/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-op-blue disabled:opacity-50 transition-colors"
             >
               {loading ? 'Signing in...' : 'Sign in'}
             </button>

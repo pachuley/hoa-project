@@ -105,7 +105,7 @@ export default function Neighbors() {
             setFormData({ firstName: '', lastName: '', email: '', phone: '', address: '', familySize: '1', numPets: '0', neighborhoodId: neighborhoods[0]?.id || '' });
             setShowModal(true);
           }}
-          className="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700"
+          className="px-4 py-2 bg-op-blue text-white rounded hover:bg-op-blue/90 transition-colors"
         >
           Create Neighbor
         </button>
@@ -130,7 +130,7 @@ export default function Neighbors() {
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{n.phone || '-'}</td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{n.address}</td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                  <button onClick={() => handleEdit(n)} className="text-indigo-600 hover:text-indigo-900 mr-4">
+                  <button onClick={() => handleEdit(n)} className="text-op-blue hover:text-op-blue/80 mr-4 transition-colors">
                     Edit
                   </button>
                   <button onClick={() => handleDelete(n.id)} className="text-red-600 hover:text-red-900">
@@ -251,7 +251,7 @@ export default function Neighbors() {
                 >
                   Cancel
                 </button>
-                <button type="submit" className="px-4 py-2 bg-indigo-600 text-white rounded-md">
+                <button type="submit" className="px-4 py-2 bg-op-blue text-white rounded-md hover:bg-op-blue/90 transition-colors">
                   Save
                 </button>
               </div>

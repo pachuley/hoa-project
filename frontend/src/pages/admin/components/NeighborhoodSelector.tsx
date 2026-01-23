@@ -49,7 +49,7 @@ export default function NeighborhoodSelector() {
         id="neighborhood-select"
         value={selectedId}
         onChange={handleChange}
-        className="px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+        className="px-3 py-2 border border-op-grey/30 rounded-md shadow-sm focus:outline-none focus:ring-op-blue focus:border-op-blue bg-white text-op-blue"
       >
         <option value="">All Neighborhoods</option>
         {neighborhoods.map((neighborhood) => (

@@ -92,14 +92,14 @@ export default function Bills() {
     <div>
       <div className="flex justify-between items-center mb-4">
         <div className="flex space-x-2">
-          <button onClick={() => setActiveTab('bills')} className={`px-4 py-2 rounded ${activeTab === 'bills' ? 'bg-indigo-600 text-white' : 'bg-gray-200'}`}>
+          <button onClick={() => setActiveTab('bills')} className={`px-4 py-2 rounded transition-colors ${activeTab === 'bills' ? 'bg-op-blue text-white' : 'bg-op-grey/20'}`}>
             Bills
           </button>
-          <button onClick={() => setActiveTab('payments')} className={`px-4 py-2 rounded ${activeTab === 'payments' ? 'bg-indigo-600 text-white' : 'bg-gray-200'}`}>
+          <button onClick={() => setActiveTab('payments')} className={`px-4 py-2 rounded transition-colors ${activeTab === 'payments' ? 'bg-op-blue text-white' : 'bg-op-grey/20'}`}>
             Payments
           </button>
         </div>
-        <button onClick={() => setShowModal(true)} className="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">
+        <button onClick={() => setShowModal(true)} className="px-4 py-2 bg-op-blue text-white rounded hover:bg-op-blue/90 transition-colors">
           Create Bill
         </button>
       </div>
@@ -122,7 +122,7 @@ export default function Bills() {
                   <td className="px-6 py-4 text-sm text-gray-500">${bill.amount.toFixed(2)}</td>
                   <td className="px-6 py-4 text-sm text-gray-500">{new Date(bill.dueDate).toLocaleDateString()}</td>
                   <td className="px-6 py-4 text-sm font-medium">
-                    <button onClick={() => { setSelectedBill(bill); setActiveTab('payments'); fetchPayments(bill.id); }} className="text-indigo-600 hover:text-indigo-900">
+                    <button onClick={() => { setSelectedBill(bill); setActiveTab('payments'); fetchPayments(bill.id); }} className="text-op-blue hover:text-op-blue/80 transition-colors">
                       View Payments
                     </button>
                   </td>
@@ -158,13 +158,13 @@ export default function Bills() {
                   </td>
                   <td className="px-6 py-4 text-sm text-gray-500">
                     {payment.evidenceUrl ? (
-                      <a href={`http://localhost:3005${payment.evidenceUrl}`} target="_blank" rel="noopener noreferrer" className="text-indigo-600">View</a>
+                      <a href={`http://localhost:3005${payment.evidenceUrl}`} target="_blank" rel="noopener noreferrer" className="text-op-blue hover:text-op-blue/80 transition-colors">View</a>
                     ) : (
                       '-'
                     )}
                   </td>
                   <td className="px-6 py-4 text-sm font-medium">
-                    <button onClick={() => handlePaymentStatusChange(payment.id, !payment.isPaid)} className="text-indigo-600 hover:text-indigo-900">
+                    <button onClick={() => handlePaymentStatusChange(payment.id, !payment.isPaid)} className="text-op-blue hover:text-op-blue/80 transition-colors">
                       {payment.isPaid ? 'Mark Unpaid' : 'Mark Paid'}
                     </button>
                   </td>
@@ -200,7 +200,7 @@ export default function Bills() {
               <input type="file" accept=".pdf,.jpg,.png" onChange={(e) => setInvoice(e.target.files?.[0] || null)} className="w-full border rounded px-3 py-2" />
               <div className="flex justify-end space-x-2">
                 <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 border rounded">Cancel</button>
-                <button type="submit" className="px-4 py-2 bg-indigo-600 text-white rounded">Create</button>
+                <button type="submit" className="px-4 py-2 bg-op-blue text-white rounded hover:bg-op-blue/90 transition-colors">Create</button>
               </div>
             </form>
           </div>

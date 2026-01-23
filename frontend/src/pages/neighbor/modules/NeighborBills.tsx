@@ -93,14 +93,14 @@ export default function NeighborBills() {
                     {payment?.evidenceUrl && (
                       <p className="text-sm">
                         <strong>Evidence:</strong>{' '}
-                        <a href={`http://localhost:3005${payment.evidenceUrl}`} target="_blank" rel="noopener noreferrer" className="text-indigo-600">
+                        <a href={`http://localhost:3005${payment.evidenceUrl}`} target="_blank" rel="noopener noreferrer" className="text-op-blue hover:text-op-blue/80 transition-colors">
                           View
                         </a>
                       </p>
                     )}
                   </div>
                   {bill.invoiceUrl && (
-                    <a href={`http://localhost:3005${bill.invoiceUrl}`} target="_blank" rel="noopener noreferrer" className="text-indigo-600 text-sm mt-2 inline-block">
+                    <a href={`http://localhost:3005${bill.invoiceUrl}`} target="_blank" rel="noopener noreferrer" className="text-op-blue hover:text-op-blue/80 text-sm mt-2 inline-block transition-colors">
                       View Invoice
                     </a>
                   )}
@@ -108,7 +108,7 @@ export default function NeighborBills() {
                 {!payment?.isPaid && (
                   <button
                     onClick={() => setSelectedBill(bill)}
-                    className="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700"
+                    className="px-4 py-2 bg-op-blue text-white rounded hover:bg-op-blue/90 transition-colors"
                   >
                     Upload Evidence
                   </button>
@@ -140,7 +140,7 @@ export default function NeighborBills() {
                 <button
                   onClick={() => handleUploadEvidence(selectedBill.id)}
                   disabled={!evidence}
-                  className="px-4 py-2 bg-indigo-600 text-white rounded disabled:opacity-50"
+                  className="px-4 py-2 bg-op-blue text-white rounded disabled:opacity-50 hover:bg-op-blue/90 transition-colors"
                 >
                   Upload
                 </button>

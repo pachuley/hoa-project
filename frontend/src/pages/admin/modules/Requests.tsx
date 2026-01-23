@@ -53,7 +53,7 @@ export default function Requests() {
                 <p className="text-xs text-gray-500 mt-2">From: {req.neighbor?.firstName} {req.neighbor?.lastName}</p>
                 {req.images.length > 0 && <img src={`http://localhost:3005${req.images[0]}`} alt={req.title} className="mt-2 w-32 h-32 object-cover" />}
               </div>
-              <button onClick={() => setSelectedRequest(req)} className="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">
+              <button onClick={() => setSelectedRequest(req)} className="px-4 py-2 bg-op-blue text-white rounded hover:bg-op-blue/90 transition-colors">
                 View & Respond
               </button>
             </div>
@@ -101,7 +101,7 @@ export default function Requests() {
               )}
               <div className="flex justify-end space-x-2">
                 <button onClick={() => setSelectedRequest(null)} className="px-4 py-2 border rounded">Cancel</button>
-                <button onClick={handleRespond} className="px-4 py-2 bg-indigo-600 text-white rounded">Submit Response</button>
+                <button onClick={handleRespond} className="px-4 py-2 bg-op-blue text-white rounded hover:bg-op-blue/90 transition-colors">Submit Response</button>
               </div>
             </div>
           </div>

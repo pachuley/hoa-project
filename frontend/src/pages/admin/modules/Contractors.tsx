@@ -86,7 +86,7 @@ export default function Contractors() {
     <div>
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-lg font-semibold">Contractors</h3>
-        <button onClick={() => setShowModal(true)} className="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">
+        <button onClick={() => setShowModal(true)} className="px-4 py-2 bg-op-blue text-white rounded hover:bg-op-blue/90 transition-colors">
           Create Contractor
         </button>
       </div>
@@ -109,7 +109,7 @@ export default function Contractors() {
               </div>
             )}
             <div className="mt-2">
-              <button onClick={() => { setEditing(c); setFormData({ name: c.name, certifications: c.certifications, phone: c.phone || '', email: c.email || '', description: c.description || '', neighborhoodIds: c.neighborhoods?.map(n => n.neighborhood.id) || [] }); setShowModal(true); }} className="text-indigo-600 text-sm mr-2">Edit</button>
+              <button onClick={() => { setEditing(c); setFormData({ name: c.name, certifications: c.certifications, phone: c.phone || '', email: c.email || '', description: c.description || '', neighborhoodIds: c.neighborhoods?.map(n => n.neighborhood.id) || [] }); setShowModal(true); }} className="text-op-blue text-sm mr-2 hover:text-op-blue/80 transition-colors">Edit</button>
               <button onClick={() => { if (confirm('Delete?')) api.delete(`/contractors/${c.id}`).then(fetchContractors); }} className="text-red-600 text-sm">Delete</button>
             </div>
           </div>
@@ -156,7 +156,7 @@ export default function Contractors() {
               <input type="file" accept="image/*" onChange={(e) => setImage(e.target.files?.[0] || null)} className="w-full border rounded px-3 py-2" />
               <div className="flex justify-end space-x-2">
                 <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 border rounded">Cancel</button>
-                <button type="submit" className="px-4 py-2 bg-indigo-600 text-white rounded">Save</button>
+                <button type="submit" className="px-4 py-2 bg-op-blue text-white rounded hover:bg-op-blue/90 transition-colors">Save</button>
               </div>
             </form>
           </div>

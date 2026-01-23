@@ -76,7 +76,7 @@ export default function Bulletins() {
     <div>
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-lg font-semibold">Bulletin Board</h3>
-        <button onClick={() => setShowModal(true)} className="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">
+        <button onClick={() => setShowModal(true)} className="px-4 py-2 bg-op-blue text-white rounded hover:bg-op-blue/90 transition-colors">
           Create Bulletin
         </button>
       </div>
@@ -89,7 +89,7 @@ export default function Bulletins() {
             <div className="mt-2 flex justify-between">
               <span className={`text-xs px-2 py-1 rounded ${b.status === 'ACTIVE' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}`}>{b.status}</span>
               <div>
-                <button onClick={() => { setEditing(b); setFormData({ title: b.title, description: b.description || '', phoneNumber: b.phoneNumber || '', date: b.date || '', time: b.time || '', status: b.status, neighborhoodId: b.neighborhoodId }); setShowModal(true); }} className="text-indigo-600 text-sm mr-2">Edit</button>
+                <button onClick={() => { setEditing(b); setFormData({ title: b.title, description: b.description || '', phoneNumber: b.phoneNumber || '', date: b.date || '', time: b.time || '', status: b.status, neighborhoodId: b.neighborhoodId }); setShowModal(true); }} className="text-op-blue text-sm mr-2 hover:text-op-blue/80 transition-colors">Edit</button>
                 <button onClick={() => { if (confirm('Delete?')) api.delete(`/bulletins/${b.id}`).then(fetchBulletins); }} className="text-red-600 text-sm">Delete</button>
               </div>
             </div>
@@ -115,7 +115,7 @@ export default function Bulletins() {
               <input type="file" multiple accept="image/*" onChange={(e) => setImages(Array.from(e.target.files || []))} className="w-full border rounded px-3 py-2" />
               <div className="flex justify-end space-x-2">
                 <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 border rounded">Cancel</button>
-                <button type="submit" className="px-4 py-2 bg-indigo-600 text-white rounded">Save</button>
+                <button type="submit" className="px-4 py-2 bg-op-blue text-white rounded hover:bg-op-blue/90 transition-colors">Save</button>
               </div>
             </form>
           </div>

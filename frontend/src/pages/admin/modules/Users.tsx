@@ -79,7 +79,7 @@ export default function Users() {
             setFormData({ username: '', email: '', password: '', role: 'ADMINISTRATOR' });
             setShowModal(true);
           }}
-          className="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700"
+          className="px-4 py-2 bg-op-blue text-white rounded hover:bg-op-blue/90 transition-colors"
         >
           Create User
         </button>
@@ -102,7 +102,7 @@ export default function Users() {
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{(user as any).email}</td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{user.role}</td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                  <button onClick={() => handleEdit(user)} className="text-indigo-600 hover:text-indigo-900 mr-4">
+                  <button onClick={() => handleEdit(user)} className="text-op-blue hover:text-op-blue/80 mr-4 transition-colors">
                     Edit
                   </button>
                   <button onClick={() => handleDelete(user.id)} className="text-red-600 hover:text-red-900">
@@ -171,7 +171,7 @@ export default function Users() {
                 >
                   Cancel
                 </button>
-                <button type="submit" className="px-4 py-2 bg-indigo-600 text-white rounded-md">
+                <button type="submit" className="px-4 py-2 bg-op-blue text-white rounded-md hover:bg-op-blue/90 transition-colors">
                   Save
                 </button>
               </div>
